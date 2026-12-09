@@ -1,0 +1,19 @@
+# GPU environment: wav2vec2 embeddings, wav2vec2 head, CNN (incl. the no-augmentation ablation).
+# Python 3.12.10 ONLY (the AMD wheels are cp312), Windows x64, AMD Radeon GPU (used: RX 9060 XT).
+# AMD's PyTorch-on-Windows build, ROCm 7.2.1, installed from AMD's repository (direct URLs below).
+#   pip install --no-cache-dir -r requirements-gpu.txt && pip install --no-deps -e .
+rocm-sdk-core @ https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_core-7.2.1-py3-none-win_amd64.whl
+rocm-sdk-devel @ https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_devel-7.2.1-py3-none-win_amd64.whl
+rocm-sdk-libraries-custom @ https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm_sdk_libraries_custom-7.2.1-py3-none-win_amd64.whl
+rocm @ https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/rocm-7.2.1.tar.gz
+torch @ https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torch-2.9.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl
+torchaudio @ https://repo.radeon.com/rocm/windows/rocm-rel-7.2.1/torchaudio-2.9.1%2Brocm7.2.1-cp312-cp312-win_amd64.whl
+transformers==5.23.0
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+soundfile==0.14.0
+PyYAML==6.0.3
+matplotlib==3.11.2
+tqdm==4.70.1
+pytest==9.2.0

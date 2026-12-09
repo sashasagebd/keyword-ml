@@ -1,0 +1,15 @@
+# CPU environment: data preparation, features, logistic regression, analysis.
+# Python 3.14.3. Exact versions used for the reported results (direct dependencies only).
+#   pip install -r requirements.txt && pip install --no-deps -e .
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchaudio==2.11.1+cpu
+transformers==5.23.0
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+soundfile==0.14.0
+PyYAML==6.0.3
+matplotlib==3.11.2
+tqdm==4.70.1
+pytest==9.2.0

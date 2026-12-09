@@ -1,0 +1,9 @@
+# Augmentation ablation: the same CNN, tuning budget (12 trials), seeds and subsets as the
+# main run, but with augmentation switched off. Results go to runs/cnn_noaug/ so the main
+# CNN results are untouched. Layer on top of default.yaml:
+#   python scripts/02_cnn.py --config configs/default.yaml --config configs/ablation_noaug.yaml
+fractions: [0.01, 0.1]
+cnn:
+  run_name: cnn_noaug
+  augment:
+    enabled: false

@@ -1,0 +1,14 @@
+# Tiny end-to-end check of the pipeline on CPU (minutes, not hours).
+# python scripts/02_cnn.py --config configs/default.yaml --config configs/smoke.yaml
+paths:
+  runs_dir: runs_smoke
+fractions: [0.01]
+seeds: [0, 1]
+tuning:
+  n_trials: 2
+cnn:
+  epochs: {0.01: 2}
+w2v2_head:
+  epochs: {0.01: 2}
+bootstrap:
+  n_boot: 200

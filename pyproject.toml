@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kws"
+version = "0.1.0"
+description = "Frozen wav2vec2 vs. from-scratch CNN for keyword spotting (Speech Commands V2)"
+requires-python = ">=3.10"
+dependencies = [
+  "torch",
+  "torchaudio",
+  "transformers",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "soundfile",
+  "pyyaml",
+  "matplotlib",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

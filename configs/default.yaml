@@ -1,0 +1,58 @@
+# Default experiment config. Relative paths resolve against the project root.
+# Layer more configs on top with repeated --config flags (later files win),
+# e.g. `--config configs/default.yaml --config configs/smoke.yaml`.
+
+paths:
+  data_root: data/SpeechCommands/speech_commands_v0.02
+  cache_dir: cache
+  runs_dir: runs
+
+device: auto            # auto | cuda | cpu
+
+fractions: [0.01, 0.1, 1.0]
+seeds: [0, 1, 2, 3, 4]  # final runs; seed s uses training subset s for every model (paired)
+tune_seed: 999          # separate subset + init seed used only for hyperparameter search
+
+snrs_db: [20, 10, 0]    # test-time background noise levels (plus a clean condition)
+noise_seed: 1234        # fixes which noise file / offset each test clip gets
+
+tuning:
+  n_trials: 12          # same random-search budget for every model at every size
+
+logreg:                 # floor: mean MFCC + multinomial logistic regression
+  n_mfcc: 40
+  space:
+    C: [1.0e-3, 1.0e+2] # log-uniform
+
+cnn:                    # strong baseline, trained from scratch on log-mels
+  space:
+    lr: [1.0e-4, 1.0e-2]
+    wd: [1.0e-6, 1.0e-2]
+  batch_size: 256
+  epochs: {0.01: 150, 0.1: 60, 1.0: 25}
+  augment:              # training batches only; fixed standard values, NOT tuned
+    enabled: true
+    max_shift: 10       # +-10 frames = +-100 ms time shift
+    n_freq_masks: 2     # SpecAugment: 2 bands of up to 7 mel bins
+    freq_width: 7
+    n_time_masks: 2     # and 2 spans of up to 10 frames (100 ms)
+    time_width: 10
+                        # w2v2_head gets none: its embeddings are cached once (favours the baseline)
+
+w2v2_head:              # frozen wav2vec2-base + linear head
+  model_name: facebook/wav2vec2-base
+  layer: weighted       # "weighted" = learned softmax mix of all 13 layers; or an int 0-12
+  extract_batch_size: 64
+  space:
+    lr: [1.0e-4, 3.0e-2]
+    wd: [1.0e-6, 1.0e-2]
+  batch_size: 256
+  epochs: {0.01: 150, 0.1: 60, 1.0: 25}
+
+bootstrap:
+  n_boot: 10000         # speaker-cluster x seed hierarchical, paired across models
+  ci: 0.95
+  seed: 0
+  pairs:                # (A, B): report CI on A - B
+    - [w2v2_head, cnn]
+    - [cnn, logreg]
