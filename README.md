@@ -11,6 +11,8 @@ arXiv:1804.03209). It uses the official training/validation/test lists
 the code does not enforce this, but `00_prepare_data.py` prints the overlap, and the copy
 used here has 0 shared speakers (2,112 / 256 / 250 speakers).
 
+[Slideshow](https://docs.google.com/presentation/d/1upEwop2Ws6nWEblMP_vlABfKQ_W3zseuyTJcsvNLm8A/edit?usp=sharing)
+
 ## Results
 Test accuracy, mean of 5 seeds. The difference is wav2vec2 + head minus CNN, in percentage
 points, with a 95% paired bootstrap CI (test speakers × seeds, 10,000 resamples).
